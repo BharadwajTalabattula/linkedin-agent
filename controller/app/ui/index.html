@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Agent • Command Center</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Top Navbar -->
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>LinkedIn Agent</h1>
+                    <span class="badge-sub">Controller Command Center</span>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <div class="status-pill" id="controllerPill">
+                    <span class="dot online"></span>
+                    <span>Controller:8000</span>
+                </div>
+                <div class="status-pill" id="connectorPill">
+                    <span class="dot online"></span>
+                    <span>Connector:8003</span>
+                </div>
+                <div class="status-pill" id="dbPill">
+                    <span class="dot online"></span>
+                    <span>PostgreSQL</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Hero Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Card 1: LinkedIn Integration & Authorization -->
+                <section class="card glass-card" id="linkedinSection">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="service-icon linkedin-bg">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.6 1.6 0 0 0-1.6 1.6c0 .88.72 1.6 1.6 1.6.89 0 1.6-.72 1.6-1.6 0-.88-.71-1.6-1.6-1.6Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>LinkedIn Account & Auth</h2>
+                                <p class="card-subtitle">Manage OAuth credentials & active access tokens</p>
+                            </div>
+                        </div>
+                        <div class="status-badge" id="linkedinAuthBadge">
+                            <span class="spinner"></span> Checking...
+                        </div>
+                    </div>
+
+                    <!-- Auth Status Content -->
+                    <div class="card-body">
+                        <!-- Authenticated State View -->
+                        <div id="authenticatedView" class="auth-view hidden">
+                            <div class="auth-success-box">
+                                <div class="success-icon-wrap">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="success-details">
+                                    <h3 id="memberName">Bharadwaj Talabattula</h3>
+                                    <p class="member-sub" id="memberSub">Member ID: OO1EA_927n</p>
+                                    <div class="expiry-row">
+                                        <span class="expiry-tag" id="tokenExpiryTag">Valid for 59 days</span>
+                                        <span class="expiry-date" id="tokenExpiryDate">Expires Jan 08, 2027</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-actions">
+                                <button class="btn btn-secondary" onclick="openConfigModal()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                    </svg>
+                                    Edit Credentials
+                                </button>
+                                <button class="btn btn-primary" onclick="startLinkedInAuth()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                    Re-Authorize Token
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Unauthenticated State View -->
+                        <div id="unauthenticatedView" class="auth-view hidden">
+                            <div class="empty-state-box">
+                                <div class="warning-icon-wrap">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3>LinkedIn Not Connected</h3>
+                                    <p class="text-muted">Enter your Client ID & Secret to initiate authorization.</p>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary btn-lg" onclick="openConfigModal()">
+                                    Configure & Authorize
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 2: LinkedIn Profile -->
+                <section class="card glass-card" id="linkedinProfileSection">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="service-icon linkedin-bg">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 21c0-4.42 3.58-8 8-8s8 3.58 8 8"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>LinkedIn Profile</h2>
+                                <p class="card-subtitle">Save your professional context for better content generation</p>
+                            </div>
+                        </div>
+                        <div class="status-badge" id="linkedinProfileBadge">Not saved</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="empty-state-box profile-empty-state">
+                            <div class="warning-icon-wrap">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 16v-4"></path>
+                                    <path d="M12 8h.01"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Set your content profile</h3>
+                                <p class="text-muted">Add your experience, audience, and LinkedIn goals.</p>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" id="openProfileBtn" onclick="openProfileModal()">Create Profile</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 3: Claude Topic Generation -->
+                <section class="card glass-card" id="claudeSection">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="service-icon purple-bg">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 3v18"></path>
+                                    <path d="m5.64 7.5 12.72 9"></path>
+                                    <path d="m5.64 16.5 12.72-9"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>Claude Topic Generation</h2>
+                                <p class="card-subtitle">Claude API searches current news from your saved topics</p>
+                            </div>
+                        </div>
+                        <div class="status-badge" id="claudeBadge">Not configured</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="claudeApiKey">Claude API Key</label>
+                            <input type="password" id="claudeApiKey" class="form-control" autocomplete="off" placeholder="sk-ant-...">
+                            <span class="form-hint">Stored on the server for Claude-powered news and future post generation.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="claudeWorkspaceId">Claude Workspace ID (optional)</label>
+                            <input type="text" id="claudeWorkspaceId" class="form-control" autocomplete="off" placeholder="Required for some workspace API keys">
+                            <span class="form-hint">If Claude reports that the key is not workspace-scoped, enter the Workspace ID from the Anthropic Console.</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" id="saveClaudeKeyBtn" onclick="saveClaudeApiKey()">Save Claude API Key</button>
+                            <button class="btn btn-purple" id="generateTopicsBtn" onclick="generateCurrentTopics()">Generate Today’s Topics</button>
+                            <button class="btn btn-secondary" id="researchTopicsBtn" onclick="verifyCurrentTopics()">Verify Current Topics</button>
+                            <button class="btn btn-secondary" id="rankTopicsBtn" onclick="rankCurrentTopics()">Rank Verified Topics</button>
+                        </div>
+                        <div id="claudeOutputBox" class="pipeline-output hidden">
+                            <div class="output-header"><span>Generated Current Topics</span></div>
+                            <pre class="output-code" id="claudeOutputContent"></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gemini Image Generation -->
+                <section class="card glass-card" id="geminiSection">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="service-icon purple-bg">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <path d="m21 15-5-5L5 21"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>Gemini Image Generation</h2>
+                                <p class="card-subtitle">Pass a test description or use today’s current topic</p>
+                            </div>
+                        </div>
+                        <div class="status-badge" id="geminiBadge">Not configured</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="geminiApiKey">Google Gemini API Key</label>
+                            <input type="password" id="geminiApiKey" class="form-control" autocomplete="off" placeholder="AIza...">
+                            <span class="form-hint">Saved in the shared database so the LLM pod can read it.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="geminiImageModel">Image model</label>
+                            <input type="text" id="geminiImageModel" class="form-control" value="gemini-3-pro-image">
+                        </div>
+                        <div class="form-group">
+                            <label for="geminiTextModel">Extractor model</label>
+                            <input type="text" id="geminiTextModel" class="form-control" value="gemini-3.6-flash">
+                        </div>
+                        <div class="form-group">
+                            <label for="imageDescription">Description (optional for testing)</label>
+                            <textarea id="imageDescription" class="form-control" rows="4" placeholder="Enter a description for a test image. Leave blank to use current_topics."></textarea>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" id="saveGeminiBtn" onclick="saveGeminiConfig()">Save Gemini Configuration</button>
+                            <button class="btn btn-purple" id="generateImageBtn" onclick="generateGeminiImage()">Generate Image</button>
+                        </div>
+                        <div id="imageOutputBox" class="pipeline-output hidden">
+                            <div class="output-header"><span>Image Generation Response</span></div>
+                            <pre class="output-code" id="imageOutputContent"></pre>
+                            <img id="generatedImagePreview" class="hidden" alt="Generated LinkedIn graphic" style="max-width: 100%; margin-top: 16px; border-radius: 12px;">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 3: Pipeline Orchestrator & Trigger -->
+                <section class="card glass-card" id="pipelineSection">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="service-icon purple-bg">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>Pipeline Orchestrator</h2>
+                                <p class="card-subtitle">Start the first post; scheduling handles later runs</p>
+                            </div>
+                        </div>
+                        <div class="status-badge ready">Ready</div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="pipeline-stages">
+                            <div class="stage-step" id="stageTopic">
+                                <span class="step-num">1</span>
+                                <span class="step-label">Topic</span>
+                            </div>
+                            <div class="stage-divider"></div>
+                            <div class="stage-step" id="stageResearch">
+                                <span class="step-num">2</span>
+                                <span class="step-label">Research</span>
+                            </div>
+                            <div class="stage-divider"></div>
+                            <div class="stage-step" id="stageDraft">
+                                <span class="step-num">3</span>
+                                <span class="step-label">Draft</span>
+                            </div>
+                            <div class="stage-divider"></div>
+                            <div class="stage-step" id="stageReviewImage">
+                                <span class="step-num">4</span>
+                                <span class="step-label">Review/Image</span>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="btn btn-purple btn-lg" id="runPipelineBtn" onclick="triggerPipelineRun()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                Start First Post
+                            </button>
+                        </div>
+
+                        <!-- Live Output View -->
+                        <div id="pipelineOutputBox" class="pipeline-output hidden">
+                            <div class="output-header">
+                                <span>Output Result</span>
+                                <span class="badge-status" id="pipelineRunStatus">Running...</span>
+                            </div>
+                            <pre class="output-code" id="pipelineOutputContent"></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 4: Telegram Bot Setup -->
+                <section class="card glass-card" id="telegramSection">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <div class="service-icon telegram-bg">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>Telegram Review Channel</h2>
+                                <p class="card-subtitle">Connect bot for post review & approval alerts</p>
+                            </div>
+                        </div>
+                        <div class="status-badge" id="telegramBadge">Configurable</div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="tgBotToken">Telegram Bot Token</label>
+                            <input type="password" id="tgBotToken" class="form-control" placeholder="Telegram bot token from BotFather">
+                        </div>
+                        <div class="form-group">
+                            <label for="tgChatId">Telegram Chat / User ID</label>
+                            <input type="text" id="tgChatId" class="form-control" placeholder="e.g. 987654321">
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="saveTelegramConfig()">
+                                Save Telegram Config
+                            </button>
+                            <button class="btn btn-telegram" onclick="testTelegramMessage()">
+                                Send Test Ping
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 5: Recent Pipeline Executions Table -->
+                <section class="card glass-card full-width">
+                    <div class="card-header">
+                        <h2>Pipeline Execution Monitor</h2>
+                        <button class="btn btn-sm btn-secondary" onclick="loadPipelineHistory()">
+                            Refresh History
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Run ID</th>
+                                        <th>Topic</th>
+                                        <th>Current Stage</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pipelineHistoryTable">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted py-4">No pipeline runs recorded yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- LinkedIn Profile Modal -->
+    <div id="profileModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+        <div class="modal-card profile-modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <div class="service-icon-sm linkedin-bg">in</div>
+                    <h3 id="profileModalTitle">Your LinkedIn Profile</h3>
+                </div>
+                <button class="btn-close" type="button" aria-label="Close profile form" onclick="closeProfileModal()">&times;</button>
+            </div>
+
+            <form id="profileForm" onsubmit="saveLinkedInProfile(event)">
+                <div class="modal-body profile-form-grid">
+                    <div class="form-group">
+                        <label for="profileFullName">Full Name</label>
+                        <input type="text" id="profileFullName" class="form-control" placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileHeadline">LinkedIn Headline</label>
+                        <input type="text" id="profileHeadline" class="form-control" placeholder="e.g. AI Engineer | Building useful agents">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileCurrentRole">Current Role</label>
+                        <input type="text" id="profileCurrentRole" class="form-control" placeholder="e.g. Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileCompany">Company</label>
+                        <input type="text" id="profileCompany" class="form-control" placeholder="Current company">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileExperienceYears">Experience (years)</label>
+                        <input type="number" min="0" step="0.5" id="profileExperienceYears" class="form-control" placeholder="e.g. 4.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileLocation">Location</label>
+                        <input type="text" id="profileLocation" class="form-control" placeholder="e.g. Bengaluru, India">
+                    </div>
+                    <div class="form-group profile-form-full">
+                        <label for="profileSkills">Skills</label>
+                        <input type="text" id="profileSkills" class="form-control" placeholder="FastAPI, Python, AI Agents, PostgreSQL">
+                        <span class="form-hint">Separate each skill with a comma.</span>
+                    </div>
+                    <div class="form-group profile-form-full">
+                        <label for="profileTopics">Content Topics</label>
+                        <textarea id="profileTopics" class="form-control" rows="3" placeholder="AI agents, system design, cloud computing, developer tools, cybersecurity"></textarea>
+                        <span class="form-hint">Separate topics with commas. Generated news and LinkedIn posts will be created only from these topics.</span>
+                    </div>
+                    <div class="form-group profile-form-full">
+                        <label for="profileAbout">About</label>
+                        <textarea id="profileAbout" class="form-control" rows="4" placeholder="Write a short professional summary..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileTargetRole">Target Role</label>
+                        <input type="text" id="profileTargetRole" class="form-control" placeholder="e.g. Senior AI Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileGoal">LinkedIn Goal</label>
+                        <select id="profileGoal" class="form-control">
+                            <option value="">Select a goal</option>
+                            <option value="Job Search">Job Search</option>
+                            <option value="Branding">Branding</option>
+                            <option value="Networking">Networking</option>
+                            <option value="Leads">Leads</option>
+                        </select>
+                    </div>
+                    <div class="form-group profile-form-full">
+                        <label for="profileTargetAudience">Target Audience</label>
+                        <input type="text" id="profileTargetAudience" class="form-control" placeholder="e.g. Recruiters, founders, engineering leaders">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" onclick="closeProfileModal()">Cancel</button>
+                    <button class="btn btn-primary" id="saveProfileBtn" type="submit">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- LinkedIn Config Modal -->
+    <div id="configModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <div class="service-icon-sm linkedin-bg">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.6 1.6 0 0 0-1.6 1.6c0 .88.72 1.6 1.6 1.6.89 0 1.6-.72 1.6-1.6 0-.88-.71-1.6-1.6-1.6Z"/>
+                        </svg>
+                    </div>
+                    <h3>LinkedIn OAuth Configuration</h3>
+                </div>
+                <button class="btn-close" onclick="closeConfigModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cfgClientId">LinkedIn Client ID</label>
+                    <input type="text" id="cfgClientId" class="form-control" placeholder="e.g. 864gxqulxa0qp4">
+                </div>
+
+                <div class="form-group">
+                    <label for="cfgClientSecret">LinkedIn Client Secret</label>
+                    <input type="password" id="cfgClientSecret" class="form-control" placeholder="WPL_AP1.FDVzzFiobO4tsSdR...">
+                </div>
+
+                <!-- Callout Box: Shows after saving -->
+                <div id="redirectUriBox" class="callout-box hidden">
+                    <div class="callout-header">
+                        <span class="callout-badge">REQUIRED REDIRECT URI</span>
+                        <button class="btn btn-xs btn-copy" onclick="copyRedirectUri()">Copy URL</button>
+                    </div>
+                    <code id="redirectUriDisplay" class="code-preview">https://.../auth/linkedin/callback</code>
+                    <p class="callout-help">
+                        👉 Copy this URL, go to your <strong>LinkedIn Developer Portal</strong> &rarr; <strong>Auth</strong> &rarr; <strong>OAuth 2.0 settings</strong>, and paste it into <strong>Authorized redirect URLs</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConfigModal()">Cancel</button>
+                <button class="btn btn-primary" id="saveConfigBtn" onclick="saveLinkedInConfig()">Save Credentials</button>
+                <button class="btn btn-success hidden" id="modalAuthBtn" onclick="startLinkedInAuth()">
+                    Authorize on LinkedIn &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/linkedin.js"></script>
+    <script src="/static/js/telegram.js?v=20261116-2"></script>
+    <script src="/static/js/pipeline.js"></script>
+    <script src="/static/js/profile.js"></script>
+    <script src="/static/js/claude.js"></script>
+    <script src="/static/js/gemini.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
